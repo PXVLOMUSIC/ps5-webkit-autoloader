@@ -17,14 +17,45 @@
         background-size: cover;
       }
 
+      #hud {
+        position: absolute;
+        left: 8%;
+        right: 8%;
+        top: 56%;
+        text-align: center;
+        color: #e8e0ff;
+        font-family: 'Lucida Console', 'Courier New', 'Menlo', monospace;
+      }
+
+      #bar {
+        height: 10px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.14);
+        overflow: hidden;
+        box-shadow: 0 0 14px #7a4cff inset;
+      }
+
+      #barfill {
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, #7a4cff, #c77dff);
+        transition: width 0.4s ease;
+      }
+
+      #label {
+        margin-top: 10px;
+        font-size: 13px;
+        text-shadow: 0 1px 3px #000;
+      }
+
       #console {
         position: absolute;
         left: 0;
         right: 0;
         bottom: 0;
-        height: 52%;
+        height: 30%;
         margin: 0;
-        padding: 18px 22px;
+        padding: 14px 22px;
         font-size: 12px;
         overflow: auto;
         box-sizing: border-box;
@@ -36,7 +67,39 @@
     </style>
   </head>
   <body>
+    <div id="hud">
+      <div id="bar"><div id="barfill"></div></div>
+      <div id="label">Iniciando...</div>
+    </div>
     <pre id="console"></pre>
+    <script>
+      // Progress HUD fed by the probe's own log lines in #console.
+      (function () {
+        var pct = 0;
+        var fill = document.getElementById('barfill');
+        var label = document.getElementById('label');
+        var out = document.getElementById('console');
+        function set(v, text) {
+          pct = Math.max(pct, v);
+          fill.style.width = pct + '%';
+          if (text) label.textContent = text;
+        }
+        set(2, 'Iniciando...');
+        new MutationObserver(function () {
+          var t = out.textContent || '';
+          if (/P756#/.test(t)) set(8, 'Configurando...');
+          if (/P756B/.test(t)) set(15, 'Calibrando...');
+          if (/P756D/.test(t)) set(20, 'Preparando kernel...');
+          if (/P756E/.test(t)) set(30, 'Explotando...');
+          var m = /hit=(\d+)/.exec(t);
+          if (m && m[1] !== '-1') set(40, 'Hit en fd ' + m[1]);
+          if (/ready=1/.test(t)) set(45, 'Kernel R/W conseguido');
+          if (/P756JX/.test(t) && /entryOk=1/.test(t)) set(80, 'Cargando payload...');
+          if (/elfOk=1/.test(t)) set(90, 'Entregando...');
+          if (/jxOk=1/.test(t) || /stubOk=1/.test(t)) set(100, 'Completado');
+        }).observe(out, { childList: true, subtree: true, characterData: true });
+      }());
+    </script>
     <!-- POC plan selection. payload.js is the clean base chain; probes are
          selected explicitly for a probe session. -->
     <script>
