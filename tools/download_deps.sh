@@ -63,10 +63,14 @@ def fetch(url, attempts=5):
 
     last = None
     for i in range(attempts):
-        req = urllib.request.Request(url, headers={
+        headers = {
             "User-Agent": "ps5-webkit-autoloader-build",
             "Accept-Encoding": "gzip",
-        })
+        }
+        token = os.environ.get("GITHUB_TOKEN", "")
+        if token:
+            headers["Authorization"] = "Bearer " + token
+        req = urllib.request.Request(url, headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=60) as resp:
                 data = resp.read()

@@ -13,6 +13,7 @@ LIBS := $(TARGET)/lib/libmicrohttpd.a -L$(TARGET)/lib -lpthread \
         -lSceNetCtl -lSceUserService -lSceSystemService -lSceAppInstUtil
 SRCS := src/main.c src/http_server.c $(INSTALLER_COMMON_SRCS)
 ELF := installer.elf
+TINY := tiny_autoload.elf
 
 # One version per make invocation, including dirty-tree builds.
 ifndef BUILD_VERSION
@@ -77,19 +78,16 @@ $(INSTALLER_LOGO): assets/icon.svg
 payload-deps:
 	./tools/download_deps.sh
 
-# Modular autoloader page directory carrying autoloader.js first, the Wobkot
-# Relapse exploit second, and autoload.js/target ELF last.
-page: payload-deps
+# PS5 14.00 port: our own chain (probe757) is the cached page. It brings up
+# elfldr on 9021 by itself, so no Wobkot/Relapse staging is needed. The probe
+# then delivers tiny_autoload.elf, which replays autoload.txt into elfldr.
+page: $(TINY)
 	@mkdir -p build/autoloader
-	$(PYTHON) tools/build_modular_page.py \
-	    --output-dir build/autoloader \
-	    --loader-dir $(LOADER) \
-	    --title "$(BUILD_TITLE)" \
-	    --version $(BUILD_VERSION) \
-	    --elfldr-name $(notdir $(ELFLDR_VIRTUAL)) \
-	    --elfldr-bin build/deps/elfldr.elf \
-	    --payload-name $(AUTOLOAD_PAYLOAD_VIRTUAL) \
-	    --payload-bin build/deps/autoload.elf
+	cp -R frontend/ps5-1400/. build/autoloader/
+	cp $(TINY) build/autoloader/src/poc/probe757_payload.elf
+
+$(TINY): tools/tiny_autoload.c
+	$(CC) -Os -Wall -fPIE -pie -o $@ $<
 
 registry: version page $(INSTALLER_LOGO)
 	rm -rf $(STAGE)
@@ -125,6 +123,6 @@ dev: page
 
 clean:
 	rm -rf $(STAGE) build/autoloader build/host
-	rm -f $(ELF) $(REGISTRY) include/wkali_version.h webkit-autoloader-host.py
+	rm -f $(ELF) $(TINY) $(REGISTRY) include/wkali_version.h webkit-autoloader-host.py
 
 .PHONY: all version print-version test test-native icons payload-deps page registry host dev clean

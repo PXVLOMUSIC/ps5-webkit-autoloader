@@ -53,6 +53,25 @@ VERSION_PLACEHOLDER = b"[[VERSION_PLACEHOLDER]]"
 BUILD_TIME_PLACEHOLDER = b"[[BUILD_TIME_PLACEHOLDER]]"
 APP_DIR_PLACEHOLDER = b"[[APP_DIR_PLACEHOLDER]]"
 
+# Files the 14.00 chain loads at runtime with a cache-busting query string
+# (?v=<timestamp> / ?t=<timestamp>). AppCache matches full URLs, so each of
+# these gets a self-fallback below; without it the offline page cannot load them.
+DYNAMIC_LOADS = (
+    "src/main.js",
+    "src/core.js",
+    "src/firmware/offsets/14.00.js",
+    "src/firmware/calibration/14.00.js",
+    "src/firmware/impl.js",
+    "src/webkit/arw.js",
+    "src/native/boot.js",
+    "src/native/rop.js",
+    "src/native/call.js",
+    "src/native/arena.js",
+    "src/userland.js",
+    "src/poc/payload.probe757.js",
+    "src/poc/probe757_payload.elf",
+)
+
 
 def get_version_info_with_handoff(dist_dir):
     """Return version_info for the build, preferring the VERSION handoff file
@@ -156,6 +175,13 @@ def build_manifest(files, version, build_time, app_dir, pointer_path, marker_pat
         directory = os.path.dirname(path)
         if directory != "/":
             lines.append(f"{directory}/ {path}")
+
+    # Cache-busted dynamic loads: map each file's namespace to itself so the
+    # ?v=/?t= variants the page requests offline still resolve from AppCache.
+    for relative in DYNAMIC_LOADS:
+        path = f"{app_dir}/{relative}"
+        if path in paths:
+            lines.append(f"{path} {path}")
 
     lines += [""]
     return "\n".join(lines)
