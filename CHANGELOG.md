@@ -2,6 +2,34 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v0.9.7] - 2026-12-22
+
+### Changed
+* Instalador con el branding de NEBULA: fondo espacial (`bg.jpg`), textos y barra de progreso en morado.
+* README propio de NEBULA Loader (port 14.00).
+
+## [v0.9.6] - 2026-12-22
+
+### Changed
+* HUD del instalador con barra de progreso y log en vivo.
+* Imagen 1 como fondo de la pagina.
+
+## [v0.9.5] - 2026-12-22
+
+### Changed
+* Branding propio: banner de GitHub y fondo de pagina `bg.jpg`.
+
+## [v0.9.4] - 2026-12-22
+
+### Changed
+* `tiny_autoload` propio (<384 KB) que reproduce `autoload.txt` en elfldr.
+* Retirado `unified-autoloader` (no cabia en `P756_IMG_SIZE`).
+
+## [v0.9.3] - 2026-12-22
+
+### Changed
+* Entrega `unified-autoloader`: cadena kstuff/HEN/FTP/ShadowMount desde `/data/ps5_autoloader`.
+
 ## [v0.9.0] - 2026-12-07
 
 ### Dependencies

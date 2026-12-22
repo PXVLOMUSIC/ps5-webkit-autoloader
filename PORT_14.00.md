@@ -39,7 +39,7 @@ Cambios necesarios en este repo:
 - [x] Staging de nuestra página (`frontend/ps5-1400/`, 14 ficheros)
 - [x] Puerta de firmware del instalador ampliada a 14.00
 - [x] Fallbacks de AppCache para las URLs con `?v=`/`?t=` (verificado con simulación local del manifiesto)
-- [ ] Build del installer en CI (requiere SDK PS5 + microhttpd)
+- [x] Build del installer en CI (requiere SDK PS5 + microhttpd)
 - [ ] Prueba en consola 14.00
 
 ## Pendiente de diseño: entrega de payloads tras el exploit
