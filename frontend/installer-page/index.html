@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEBULA Loader v[[VERSION_PLACEHOLDER]] (built [[BUILD_TIME_PLACEHOLDER]])</title>
+  <title>NEBULA Loader</title>
   <style>
     * {
       margin: 0;
@@ -26,13 +26,14 @@
       display: -webkit-box;
       display: -webkit-flex;
       display: flex;
-      -webkit-box-align: center;
-      -webkit-align-items: center;
-      align-items: center;
+      -webkit-box-align: end;
+      -webkit-align-items: flex-end;
+      align-items: flex-end;
       -webkit-box-pack: center;
       -webkit-justify-content: center;
       justify-content: center;
       min-height: 100%;
+      padding-bottom: 7vh;
       text-align: center;
     }
 
@@ -51,14 +52,16 @@
 
     main {
       max-width: 42rem;
-      padding: 2rem;
+      padding: 1.5rem 2rem;
+      background: rgba(8, 4, 16, 0.55);
+      border: 1px solid rgba(199, 125, 255, 0.25);
+      border-radius: 14px;
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
     }
 
     .logo {
-      display: inline-block;
-      width: 8rem;
-      height: 8rem;
-      margin-bottom: 2rem;
+      display: none;
     }
 
     h1 {
@@ -283,8 +286,6 @@
 
 <body>
   <main>
-    <img class="logo" src="/logo.svg" alt="NEBULA Loader" />
-    <h1>NEBULA Loader</h1>
     <p id="status">Caching content...</p>
     <p id="detail">Please wait a moment. Do not close this page yet!</p>
 
