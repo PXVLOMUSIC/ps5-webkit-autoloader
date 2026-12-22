@@ -35,7 +35,7 @@ const P756_REFERENCE_FIRST_DUP = 14; // slim reference; fat consoles report firs
 const P756_CLOSE_PER_ROUND = 690;
 const P756_FAKE_FLAGS = 0x1234567b;
 const P756_MAGIC = 0x1122334455667788n;
-const P756_ELF_LEN = 394568;
+const P756_ELF_LEN = 2961104;
 const P756_SYMS = {
   __error: [0, 0xf890],
   close: [0, 0x27650],
