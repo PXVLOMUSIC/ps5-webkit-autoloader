@@ -92,7 +92,7 @@ $(TINY): tools/tiny_autoload.c
 registry: version page $(INSTALLER_LOGO)
 	rm -rf $(STAGE)
 	@mkdir -p $(STAGE)/app/$(BUILD_VERSION)
-	cp frontend/installer-page/index.html $(INSTALLER_LOGO) $(STAGE)/
+	cp frontend/installer-page/index.html $(INSTALLER_LOGO) frontend/installer-page/bg.jpg $(STAGE)/
 	cp frontend/pointer/index.html $(STAGE)/app/index.html
 	cp -R build/autoloader/. $(STAGE)/app/$(BUILD_VERSION)/
 	@echo "$(BUILD_VERSION)" > $(STAGE)/VERSION
