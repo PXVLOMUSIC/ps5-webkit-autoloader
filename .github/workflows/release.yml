@@ -44,6 +44,8 @@ jobs:
           echo "Release $TAG does not exist. Proceeding."
 
       - name: Build WebKit Autoloader Installer & Host Script
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           chmod +x build_release.sh
           ./build_release.sh
