@@ -35,7 +35,16 @@ Cambios necesarios en este repo:
 
 ## Estado
 - [x] Análisis del repo y del motor
-- [ ] Fork + branch
-- [ ] Swap de página y staging
-- [ ] Build en CI
+- [x] Fork + branch (`port-14.00`)
+- [x] Staging de nuestra página (`frontend/ps5-1400/`, 14 ficheros)
+- [x] Puerta de firmware del instalador ampliada a 14.00
+- [x] Fallbacks de AppCache para las URLs con `?v=`/`?t=` (verificado con simulación local del manifiesto)
+- [ ] Build del installer en CI (requiere SDK PS5 + microhttpd)
 - [ ] Prueba en consola 14.00
+
+## Pendiente de diseño: entrega de payloads tras el exploit
+Tras el hit el probe757 ya levanta elfldr en 9021, pero no hay HEN/kstuff si no se envían más ELFs.
+Opciones:
+1. Entregar un ELF que sea un auto-cargador (unified-autoloader) en vez del stub, para que cargue kstuff/HEN desde la consola.
+2. Añadir al final del probe un paso extra que envíe ELFs cacheados al 9021 (más riesgo: toca el código del exploit).
+3. Mantener el autoloader solo como "arranque del exploit" y cargar herramientas con el Payload Manager.
