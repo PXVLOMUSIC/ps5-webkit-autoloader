@@ -1,7 +1,8 @@
 <p align="center">
  <img src="./assets/icon.svg" width="128" />
 </p>
-<h1 align="center">PS5 WebKit Autoloader</h1>
+<p align="center"><img src="docs/banner.jpg" alt="NEBULA Loader" width="100%"></p>
+<h1 align="center">NEBULA Loader</h1>
 &nbsp;
 <p align="center">Automatically loads the WebKit exploit and your elf payloads.<br>Supports firmwares <b>3.00&ndash;13.60</b>.</p>
 
