@@ -48,3 +48,16 @@ Opciones:
 1. Entregar un ELF que sea un auto-cargador (unified-autoloader) en vez del stub, para que cargue kstuff/HEN desde la consola.
 2. Añadir al final del probe un paso extra que envíe ELFs cacheados al 9021 (más riesgo: toca el código del exploit).
 3. Mantener el autoloader solo como "arranque del exploit" y cargar herramientas con el Payload Manager.
+
+## Matriz de riesgos
+| Riesgo | Prob. | Impacto | Mitigación |
+|---|---|---|---|
+| El WebView 14.00 no sirve la página desde AppCache | baja | alto | Fallbacks por URL verificados; probar en consola |
+| La página del exploit se ejecuta durante el cacheo y lo aborta | descartado | alto | El instalador es la entrada maestra: los ficheros se descargan como recursos, no se ejecutan |
+| Query strings (`?v=`/`?t=`) rompen el modo offline | mitigado | alto | Self-fallback por cada carga dinámica; simulación 200/200 |
+| Tras reiniciar no hay 9021 para entregar payloads | resuelto por diseño | medio | La cadena levanta elfldr ella misma |
+| No hay HEN/kstuff tras el atajo offline | pendiente | medio | Entregar unified-autoloader en vez del stub |
+| ShadowMount no registra títulos en 14.00 | externa | medio | Limitación de ShadowMount (hook ShellCore); no depende de nosotros |
+| `libSceAmpr.sprx` no se puede guardar intacto (SELF→ELF al escribir) | externa | alto | Vía mmap/DMAP pendiente; o esperar tooling |
+| Estabilidad de kstuff P3 | media | medio | Panic recuperable; backups hechos (partidas + PUP) |
+| Exposición a PSN/actualizaciones | baja | alto | DNS bloquea dominios Sony; nunca conectar a PSN con cuenta principal |
